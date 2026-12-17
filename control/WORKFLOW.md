@@ -55,6 +55,32 @@ risiko salah. Pergantian model mengikuti bukti dan kriteria yang sama.
   sudah diizinkan, lanjutkan langsung. Jika terhambat, catat apa yang kurang,
   bagian yang ditahan, dan cara memastikannya.
 
+## Laporkan progres
+
+- **Unit (terukur)** — catat `kriteria lulus terverifikasi / kriteria wajib yang
+  berlaku × 100%` menurut [DoD](DOD.md). Tetapkan kriterianya saat unit dibuka
+  dan rujuk bukti untuk setiap hasil.
+- **Tahap (terukur)** — catat `unit selesai terverifikasi / unit dalam lingkup
+  tahap yang disetujui × 100%`. Sebutkan lingkup dan keputusan yang menjadi
+  dasar pembaginya. Jika baru satu pilot yang disetujui, laporkan rasio untuk
+  pilot itu. Jika pembagi koleksi penuh belum diketahui, laporkan jumlah unit
+  terverifikasi beserta lingkupnya tanpa persentase untuk koleksi penuh.
+- **Keseluruhan (estimasi)** — jumlahkan `bobot tahap × fraksi selesai tahap`.
+  Bobot rencana sementara untuk tahap 0 (persiapan kerangka), 1 (peta sumber),
+  2 (kurasi), 3 (ekstraksi dan pengujian), dan 4 (integrasi) berturut-turut
+  adalah **10%, 20%, 20%, 35%, 15%**. Jika lingkup penuh belum diketahui,
+  laporkan skenario sementara yang menyebut lingkup terukur, asumsi setiap
+  tahap yang belum dinilai, dan bobot yang digunakan. Kontribusi 0 untuk
+  tahap yang belum dinilai dalam skenario itu hanya asumsi hitung. Jangan
+  normalisasi ulang bobot atau memakai lingkup pilot sebagai pembagi koleksi
+  penuh. Sebut batas bawah hanya jika pembaginya mendukung klaim tersebut.
+
+Di [titik lanjut](../work/CURRENT_STATE.md), simpan hitungan terbaru, lingkup
+dan pembagi yang digunakan, serta tautan bukti ringkas. Simpan rincian teknis
+yang harus bertahan di [inventory/](../inventory/README.md). Saat mengambil alih,
+hitung ulang bila lingkup, revisi, atau status bukti berubah. Angkat bukti usang
+dari pembilang sampai kriteria terkait diverifikasi kembali.
+
 ## Ganti isi, simpan riwayat
 
 Tulis ulang bagian yang berubah di `work/CURRENT_STATE.md`. Hapus rencana
