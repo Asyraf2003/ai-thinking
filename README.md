@@ -1,12 +1,29 @@
 # AI Thinking
 
-Personal AI thinking and working principles.
+Koleksi prinsip kerja dan skill AI pribadi. Tujuannya agar hasil kurasi
+bisa disunting, dipakai lintas aplikasi, dan dipulihkan dari Git setelah
+berganti perangkat.
 
-Canonical rules: [PERSONALITY.md](PERSONALITY.md).
+## Mulai di sini
 
-These rules define reasoning and working standards, not a fixed role
-or an obligation to agree with the user.
+- **Melanjutkan pekerjaan** — baca [AGENTS.md](AGENTS.md) dan
+  [titik lanjut](work/CURRENT_STATE.md). Ikuti [panduan pindah sesi](work/README.md)
+  bila model atau PC berganti.
+- **Memahami arah proyek** — baca [prinsip kerja](PERSONALITY.md),
+  [blueprint](control/BLUEPRINT.md) dan [pemilihan model](control/MODELS.md).
+- **Meninjau koleksi** — periksa [inventaris](inventory/sources.toml),
+  [deskripsi UI](desc/ui.md) dan [aturan atribusi](licenses/README.md).
 
-AI tools must be given access to this file or explicitly instructed
-to read it. A GitHub repository alone does not automatically load
-its instructions into every conversation.
+## Memakai koleksi
+
+```sh
+git clone https://github.com/Asyraf2003/ai-thinking.git
+cd ai-thinking
+```
+
+Beri aplikasi AI akses ke checkout dan arahkan ke [AGENTS.md](AGENTS.md).
+Untuk penilaian berbasis bukti, gunakan
+[Objective Evaluation](skills/objective-evaluation/SKILL.md).
+[Aturan UI](UI.md) membutuhkan skill eksternal yang tercantum di inventaris.
+Clone memulihkan file yang disimpan di Git. Pemasangan ke masing-masing
+aplikasi mengikuti mekanisme aplikasi tersebut.
