@@ -6,6 +6,30 @@ apa pun model yang mengerjakannya. Jika ada syarat yang belum dapat diuji,
 catat bagian yang tertahan dan pemeriksaan berikutnya. Sebutkan alasan jika
 sebuah syarat memang tidak berlaku.
 
+Untuk [progres unit](WORKFLOW.md#laporkan-progres), hitung setiap kriteria
+wajib yang berlaku satu kali. Kriteria yang sebagian terpenuhi, terhambat,
+gagal, belum diuji, atau didukung bukti usang tetap dalam pembagi dengan nilai
+nol. Kriteria yang memang tidak berlaku boleh dikeluarkan dengan alasan
+tercatat. Unit mencapai 100% dan masuk pembilang tahap setelah semua kriteria
+wajib yang berlaku lulus terverifikasi. Jika daftar kriterianya belum
+ditetapkan, laporkan bahwa progres unit belum dapat dihitung.
+
+## 0. Persiapan kerangka
+
+Untuk unit standar progres, periksa lima kriteria berikut.
+
+1. Progres unit dapat dihitung ulang dari DoD dan bukti, dengan aturan jelas
+   untuk kriteria yang belum lulus atau tidak berlaku.
+2. Progres tahap hanya menghitung unit selesai dan menyebut lingkup yang
+   disetujui sebagai pembagi.
+3. Estimasi keseluruhan menyebut rumus, bobot sementara, dan perlakuan untuk
+   lingkup yang belum diketahui.
+4. Checkpoint memuat hitungan, lingkup, posisi, tindakan berikutnya, serta
+   rujukan bukti di file pemilik. Bukti teknis per sumber tersimpan di
+   [inventory/](../inventory/README.md).
+5. Tautan, TOML, dan contoh hitungan serta konsistensinya dengan workflow
+   diperiksa.
+
 ## 1. Peta sumber
 
 - Identitas sumber, revisi atau hash konten, lokasi asli, dan status pemasangan
