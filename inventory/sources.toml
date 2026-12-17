@@ -8,7 +8,7 @@ status = "tersedia"
 
 [lokal.workflow]
 path = "skills/workflow/SKILL.md"
-status = "placeholder"
+status = "tersedia"
 
 [upstream.unslop]
 repo = "https://github.com/heydamir/unslop"
