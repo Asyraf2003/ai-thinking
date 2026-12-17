@@ -1,20 +1,12 @@
 # Titik lanjut
 
-**Status — MENUNGGU ARAHAN** · Persiapan alur kerja selesai.
+**Status — MENUNGGU ARAHAN** · Diperbarui: `2026-12-17 12:07 +07:00` · Tahap: Persiapan kerangka kerja selesai (siap menuju Tahap 1: Peta sumber) · Target: Pilot pemetaan 1 direktori UI setelah arahan pemilik.
 
-- **Acuan** — [workflow](../control/WORKFLOW.md), [kriteria selesai](../control/DOD.md)
-  dan [panduan pemulihan](README.md). Perubahan panduan dari `9eed36f`
-  sampai `33d94e9` ada di Git.
-- **Batas** — pemilik meminta laporan sebelum membahas eksekusi.
-  Pemetaan rinci, ekstraksi, perubahan instalasi dan publikasi menunggu arahan.
-- **Syarat selesai untuk persiapan** — panduan terhubung dari AGENTS.md dan
-  pengganti bisa menemukan pekerjaan parsial, versi sebelumnya serta tindakan
-  berikutnya dari checkout.
-- **Bukti** — simulasi Git lokal mendeteksi perubahan staged, unstaged dan
-  file baru meskipun catatan tertinggal. Setelah isi catatan diganti, versi
-  sebelumnya dapat dibaca di riwayat commit. Clone terpisah memuat tindakan
-  berikutnya tanpa penunjuk sesi privat. Perpindahan model nyata belum diuji.
-- **Berikutnya** — bahas dengan pemilik apakah akan memulai dari satu
-  direktori UI untuk menguji pemetaan dan perpindahan AI. [Inventaris](../inventory/sources.toml)
-  mencatat sembilan direktori kandidat dari tiga sumber. Entri lokal
-  `workflow` masih berupa placeholder. Panduan kerja berlaku dari `control/`.
+- **Acuan** — branch lokal `docs/rolling-workflow` (belum di-push ke `origin`; basis `origin/main` di `9eed36f`). Penguatan kerangka kerja mencakup 10 commit per file dari `961c492` sampai `8ca3456` di atas `9bdce18`, ditambah commit penutup file ini: [blueprint](../control/BLUEPRINT.md), [workflow](../control/WORKFLOW.md), [kriteria selesai](../control/DOD.md), [pemilihan model](../control/MODELS.md), [aturan inventaris](../inventory/README.md), [inventaris](../inventory/sources.toml), [lisensi](../licenses/README.md), [pemulihan](README.md), dan [issue #1](https://github.com/Asyraf2003/ai-thinking/issues/1).
+- **Batas dan catatan terbuka** — berhenti setelah finalisasi kerangka kerja lokal. Inventaris massal, pilot Unslop, ekstraksi/penggabungan skill, perubahan instalasi live, serta push/merge/publikasi menunggu arahan pemilik. Catatan lintas unit yang tetap berlaku: aktivasi gabungan [UI.md](../UI.md) dan pemulihan runtime lintas PC belum diuji; entri lokal `workflow` masih placeholder; jangan gunakan jumlah berkas cache sebagai jumlah skill aktif.
+- **Syarat selesai** — 6 temuan review teratasi; batas kepemilikan (`inventory/`, `desc/`, `licenses/`, `control/`, `work/`, `.local/`) konsisten; seluruh 15 skenario interupsi & pemulihan terverifikasi di salinan sekali pakai; tautan & TOML valid; commit lokal satu file logis per commit dengan `work/CURRENT_STATE.md` terakhir.
+- **Bukti** —
+  - *Pemeriksaan statis (nyata pada checkout):* `git diff --check 9eed36f..HEAD` bersih; `tomllib` memvalidasi `inventory/sources.toml`; pemeriksaan tautan Markdown memverifikasi 15 file tracked, 72 tautan relatif valid (0 rusak), 2 tautan eksternal.
+  - *Simulasi di salinan sekali pakai (`/tmp`, dibersihkan):* 15/15 skenario wajib lulus — interupsi pra-operasi, saat analisis, tengah edit (staged/unstaged/untracked), pasca-uji pra-checkpoint, di antara 4 commit per file (`git log --stat <commit-terakhir-CURRENT_STATE>..HEAD`), pasca-commit lokal sebelum push, penulisan ulang `CURRENT_STATE.md` terpotong (`git diff` & `git show HEAD:work/CURRENT_STATE.md`), bukti usang saat `revision` `sources.toml` berubah, retensi pembatasan lisensi di `inventory/` pasca-ganti checkpoint, isolasi `.local/` root & nested oleh `.gitignore`, indikator sesi bersamaan kontekstual, pemulihan tanpa riwayat CLI, fallback `rg` tanpa CodeGraph, pemulihan clone bersih tanpa `.local/`, dan deteksi *shadowing* / perbedaan hash instalasi lama vs kurasi sesuai DoD Tahap 4.
+  - *Belum terverifikasi di runtime nyata:* perpindahan model/CLI nyata saat kuota habis, pemulihan pasca-kehilangan PC dari remote GitHub, benchmark lintas model nyata, dan aktivasi skill di sesi aplikasi nyata.
+- **Berikutnya** — minta arahan pemilik untuk: (1) apakah `docs/rolling-workflow` di-push / di-merge ke `main` sebelum pilot, dan (2) persetujuan memulai pilot terkecil Tahap 1 (`Peta sumber` saja) pada 1 direktori UI (`upstream.unslop` di `skills/unslop` revisi `896748a3`) disertai 1 uji handoff nyata lintas model.
