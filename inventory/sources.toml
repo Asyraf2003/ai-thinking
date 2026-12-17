@@ -28,7 +28,7 @@ notices = [
   "skills/unslop/references/tokens.md",
   "skills/unslop/references/visuals.md",
 ]
-status = "kandidat"
+status = "diekstrak"
 
 [upstream.anti-slop]
 repo = "https://github.com/miqdadbadjuber/anti-slop"
