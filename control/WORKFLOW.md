@@ -68,12 +68,16 @@ risiko salah. Pergantian model mengikuti bukti dan kriteria yang sama.
 - **Keseluruhan (estimasi)** — jumlahkan `bobot tahap × fraksi selesai tahap`.
   Bobot rencana sementara untuk tahap 0 (persiapan kerangka), 1 (peta sumber),
   2 (kurasi), 3 (ekstraksi dan pengujian), dan 4 (integrasi) berturut-turut
-  adalah **10%, 20%, 20%, 35%, 15%**. Jika lingkup penuh belum diketahui,
-  laporkan skenario sementara yang menyebut lingkup terukur, asumsi setiap
-  tahap yang belum dinilai, dan bobot yang digunakan. Kontribusi 0 untuk
-  tahap yang belum dinilai dalam skenario itu hanya asumsi hitung. Jangan
-  normalisasi ulang bobot atau memakai lingkup pilot sebagai pembagi koleksi
-  penuh. Sebut batas bawah hanya jika pembaginya mendukung klaim tersebut.
+  adalah **10%, 20%, 20%, 35%, 15%**. Gunakan fraksi selesai suatu tahap hanya
+  jika pembaginya mewakili lingkup penuh tahap tersebut. **Jangan memakai
+  fraksi pilot (mis. `1/1` pilot) sebagai fraksi selesai tahap penuh** dan
+  jangan menormalisasi ulang bobot. Jika pembagi koleksi penuh belum
+  ditetapkan, nyatakan bahwa progres keseluruhan koleksi penuh belum dapat
+  dihitung; jika perlu angka sementara untuk orientasi, pisahkan jelas antara
+  tahap yang pembagi penuhnya sudah jelas dan **ilustrasi sementara** yang
+  menyebut secara eksplisit pembagi kandidat penuh yang diasumsikan (atau
+  mengasumsikan kontribusi `0` bagi tahap yang belum dinilai). Sebut batas
+  bawah hanya jika pembaginya benar-benar mendukung klaim tersebut.
 
 Di [titik lanjut](../work/CURRENT_STATE.md), simpan hitungan terbaru, lingkup
 dan pembagi yang digunakan, serta tautan bukti ringkas. Simpan rincian teknis
