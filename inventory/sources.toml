@@ -1,0 +1,47 @@
+# Peta awal. Setiap path relatif terhadap repo dan revisi pada entri yang sama.
+# Status kandidat berarti sumber sudah dikenali dan belum diimpor.
+# Untuk file milik koleksi ini gunakan riwayat Git pada path terkait.
+
+[lokal.objective-evaluation]
+path = "skills/objective-evaluation/SKILL.md"
+status = "tersedia"
+
+[lokal.workflow]
+path = "skills/workflow/SKILL.md"
+status = "placeholder"
+
+[upstream.unslop]
+repo = "https://github.com/heydamir/unslop"
+revision = "896748a3220f50b16070b065941d9abba9e9b4f3"
+paths = ["skills/unslop"]
+license = "CC-BY-4.0"
+notices = ["LICENSE", "skills/unslop/SKILL.md"]
+status = "kandidat"
+
+[upstream.anti-slop]
+repo = "https://github.com/miqdadbadjuber/anti-slop"
+revision = "823aa67efe896817bc6699769dd778f0dea04059"
+paths = [
+  "skills/antislop",
+  "skills/antislop-code",
+  "skills/antislop-copywriting",
+  "skills/antislop-human",
+  "skills/antislop-layoutmobile",
+  "skills/antislop-pixel",
+  "skills/antislop-ui",
+]
+license = "MIT"
+notices = [
+  "LICENSE",
+  "skills/antislop-human/LICENSE-web-quality-skills",
+  "skills/antislop-ui/LICENSE-web-quality-skills",
+]
+status = "kandidat"
+
+[upstream.impeccable]
+repo = "https://github.com/pbakaus/impeccable"
+revision = "e3f7ad851177ad61d699dfcb036a9337c5ba16f6"
+paths = [".agents/skills/impeccable"]
+license = "Apache-2.0"
+notices = ["LICENSE", "NOTICE.md"]
+status = "kandidat"
