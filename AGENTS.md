@@ -4,6 +4,26 @@ Baca [prinsip kerja](PERSONALITY.md), [blueprint](control/BLUEPRINT.md) dan
 [titik lanjut](work/CURRENT_STATE.md). Ikuti instruksi terbaru pemilik. Untuk
 diskusi atau audit baca-saja, berhenti sebelum mengubah file.
 
+## Perintah singkat (`lanjutkan`)
+
+Jika pemilik hanya berkata *"lanjutkan"* atau *"lanjutkan kerjaan di sini"*
+tanpa detail tambahan:
+
+1. Baca [titik lanjut](work/CURRENT_STATE.md), cocokkan dengan checkout Git
+   sesuai [panduan pemulihan](work/README.md), lalu ikuti `Status`, `Peran`,
+   `Target`, dan `Batas` yang tertulis di sana tanpa menunggu instruksi ulang.
+2. Jika `Status` adalah `SIAP`, segera setel `AKTIF` di `work/CURRENT_STATE.md`
+   dan eksekusi unit pada bagian `Berikutnya` sesuai [alur kerja](control/WORKFLOW.md)
+   serta [kriteria selesai](control/DOD.md). Jika `Peran` meminta audit
+   baca-saja, jalankan audit tanpa mengubah file.
+3. Jika `Status` adalah `AKTIF` atau working tree kotor, verifikasi indikator
+   sesi bersamaan terlebih dahulu sebelum mengambil alih dari bagian pertama
+   yang belum terbukti. Jika `MENUNGGU ARAHAN`, laporkan posisi dan berhenti.
+4. Perbarui `work/CURRENT_STATE.md` secara berkala — terutama sebelum mendekati
+   batas kuota/sesi — lalu tutup setiap unit dengan commit lokal 1 file logis
+   per commit dan `work/CURRENT_STATE.md` terakhir, sehingga AI berikutnya
+   cukup dipanggil dengan kata *"lanjutkan"*.
+
 ## Mulai dan lanjutkan
 
 - Ikuti [alur kerja](control/WORKFLOW.md) dan [kriteria selesai](control/DOD.md)
