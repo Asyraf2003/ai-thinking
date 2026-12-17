@@ -11,13 +11,19 @@
   Manifes berisi satu baris `SHA-256␠␠jalur\n` per file, urut byte menurut
   jalur relatif dari root upstream.
 - Status pemasangan di mesin pilot: `terpasang`. Symlink
-  `~/.agents/skills/unslop` dan `~/.claude/skills/unslop` menunjuk ke direktori
-  yang sama di checkout upstream pada `~/.local/share/unslop/skills/unslop`.
-  Seluruh 17 file identik byte demi byte dengan blob pin. Himpunan jalur juga
-  cocok. Tidak ada varian atau berkas tambahan dalam direktori yang diperiksa.
-  Dua symlink itu mewakili satu salinan, tanpa bukti dua aktivasi runtime.
-  Cache dan jalur penemuan lain di luar pemeriksaan. Checkout AI Thinking masih
-  mencatat sumber sebagai kandidat tanpa salinan kurasi di `skills/unslop`.
+  `~/.agents/skills/unslop` menunjuk langsung ke checkout upstream pada
+  `~/.local/share/unslop/skills/unslop`, sedangkan `~/.claude/skills/unslop`
+  menunjuk ke `~/.agents/skills/unslop` sehingga keduanya berujung pada satu
+  direktori nyata yang sama. Seluruh 17 file identik byte demi byte dengan
+  blob pin. Himpunan jalur juga cocok. Tidak ada varian atau berkas tambahan
+  dalam direktori yang diperiksa. Dua symlink itu mewakili satu salinan, tanpa
+  bukti dua aktivasi runtime. Pemeriksaan tambahan lintas jalur penemuan,
+  plugin, dan cache lokal (`~/.agents/`, `~/.claude/` termasuk
+  `~/.claude/plugins/`, `~/.codex/skills/`, `~/.gemini/config/skills/`,
+  `~/.gemini/config/plugins/`, `~/.config/`, `~/.local/share/`, dan
+  `~/.cache/`) tidak menemukan salinan ganda, plugin Unslop, maupun cache
+  skill aktif lain. Checkout AI Thinking masih mencatat sumber sebagai kandidat
+  tanpa salinan kurasi di `skills/unslop`.
 
 ## Komponen, dependensi, dan keputusan awal
 
@@ -28,7 +34,7 @@ diizinkan.
 | Komponen | Peran dan keterkaitan | Keputusan awal dan alasan |
 | --- | --- | --- |
 | `SKILL.md` | Instruksi inti dari melihat layar, audit dan arah desain, sembilan lintasan perbaikan, pemeriksaan, sampai laporan. Membaca referensi di bawah dan menawarkan snapshot atau video bila kasus memerlukan. | Pertahankan sebagai sumber instruksi inti. Alur pemeriksaan dan batas tiap mode perlu tetap bisa ditelusuri. |
-| `references/signs.md`, `references/tokens.md` | Daftar sinyal untuk audit dan nilai desain untuk implementasi. Keduanya merujuk panduan skrip bahasa yang relevan. | Pertahankan sebagai pasangan audit dan penerapan. |
+| `references/signs.md`, `references/tokens.md` | Daftar sinyal untuk audit dan nilai desain untuk implementasi. `signs.md` merujuk `rtl.md`, sedangkan `tokens.md` merujuk `rtl.md` dan `cjk.md`. | Pertahankan sebagai pasangan audit dan penerapan. |
 | `references/rtl.md`, `references/cjk.md` | Aturan yang dibaca untuk layar kanan-ke-kiri atau beraksara Tionghoa, Jepang, dan Korea. SKILL.md memberi aturan bahasa prioritas pada konteks tersebut. | Pertahankan sebagai referensi bersyarat. |
 | `references/visuals.md`, `references/effects.md`, `references/refs.md` | Pemilihan visual, teknik efek, dan contoh sebelum lintasan visual. `visuals.md` merujuk `effects.md`. Contoh efek glyph menggunakan Canvas bila dipilih. `refs.md` menautkan lima WebP dan menyebut contoh dashboard di root upstream. | Pertahankan catatan sebagai referensi. Pisahkan keputusan pemakaian aset contoh dari naskah. |
 | `references/refs/{unslop-hero-after,unslop-dashboard-after,beacon-engraving,meadow-3d,story-dashboard-frames}.webp` | Lima contoh yang ditautkan `refs.md`. `SKILL.md` juga merujuk langsung ke rangkaian frame untuk story. | Kecualikan dari paket inti yang diusulkan. Pertahankan penunjuk ke asal sebagai bahan telaah dan tahan pemakaian ulang aset sesuai catatan lisensi. |
@@ -55,8 +61,10 @@ contoh di root upstream berada di luar unit ini.
   dan ketujuh referensi Markdown. Ketentuan atribusi ada di bagian 3 LICENSE.
 - Tiga skrip dan YAML tidak memiliki notice lisensi tersendiri yang ditemukan.
   Dasar atribusi yang tercatat untuk komponen tersebut adalah LICENSE root
-  dan pemberitahuan repositori pada pin. Instruksi story juga meminta kredit
-  pada output video.
+  dan pemberitahuan repositori pada pin. Selain instruksi story di `SKILL.md`
+  yang meminta kredit pada output video, `scripts/story.mjs` (baris 135) juga
+  menyisipkan elemen `<div class="credit">unslop by @heydamir</div>` secara
+  langsung pada stage render.
 - **Tertahan untuk pemakaian ulang** — lima WebP di `references/refs/`.
   `references/refs.md` memberi kredit kolektif pada contoh, tetapi pin tidak
   memberi riwayat bahan atau izin per aset yang dapat diperiksa bagi unsur
@@ -69,15 +77,27 @@ contoh di root upstream berada di luar unit ini.
 
 ## Bukti dan cara verifikasi ulang
 
-Hasil inspeksi statis pada mesin pilot: objek commit dihitung ulang dan
-`git fsck --strict --no-reflogs --no-dangling` bersih. Semua **17/17** file
-cocok dengan pin, terdiri dari 8 Markdown, 3 MJS, 5 WebP, dan 1 YAML. Ketiga
-file root `LICENSE`, `CITATION.cff`, dan `README.md` juga cocok.
-**21/21** tautan Markdown relatif antarberkas dalam unit memiliki target.
-Ketiga MJS lulus `node --check`. Tidak ada skrip, browser, atau integrasi
-skill yang dijalankan. Commit, entri skill, dan LICENSE dilihat di sumber
-publik. Fetch langsung dari shell terhenti pada resolusi DNS sehingga
-pemeriksaan byte menggunakan objek Git terpasang yang cocok dengan pin publik.
+Hasil inspeksi statis dan audit independen lintas model pada mesin pilot:
+objek commit dihitung ulang dan `git fsck --strict --no-reflogs --no-dangling`
+bersih (375 objek). Semua **17/17** file cocok byte demi byte dengan pin,
+terdiri dari 8 Markdown, 3 MJS, 5 WebP, dan 1 YAML. Ketiga file root `LICENSE`,
+`CITATION.cff`, dan `README.md` juga cocok. **21/21** tautan Markdown relatif
+antarberkas dalam unit memiliki target (ditambah 2 anchor internal yang valid).
+Ketiga MJS lulus `node --check` (Node `v24.20.0`). Sweep direktori penemuan,
+plugin, dan cache lokal mengonfirmasi tidak ada salinan ganda atau plugin
+Unslop selain dua symlink yang menunjuk ke satu checkout kanonis. Tidak ada
+skrip, browser, atau integrasi skill yang dijalankan. Pada sesi pemetaan awal,
+commit, entri skill, dan LICENSE dilihat di sumber publik sementara fetch Git
+dari shell terhenti pada DNS; pada audit lintas model berikutnya, seluruh
+pencocokan pin, tree, `content_hash`, byte, tautan, sintaks, dan sweep cache
+diulang secara offline terhadap objek Git lokal (verifikasi online langsung ke
+GitHub belum dapat diulang dari shell tanpa jaringan).
+
+Catatan model dan penalaran pilot (untuk evaluasi [MODELS](../control/MODELS.md)):
+pemetaan awal dilakukan oleh `gpt-6.2-sol` (penalaran `high`, permintaan awal
+`medium` menurut metadata sesi); audit independen lintas model dan remediasi
+(termasuk sweep cache/plugin serta perbaikan akurasi notice dan catatan teknis)
+dilakukan oleh `Gemini 4 Neon` (penalaran `high`).
 
 Dari root AI Thinking, tetapkan `source_repo` ke checkout lokal upstream
 atau checkout terpisah dari URL inventaris yang memiliki objek pin. Pada
@@ -105,7 +125,8 @@ bandingkan daftar file pada target dengan `git ls-tree -r --name-only` dan
 bandingkan byte file dengan `git cat-file blob "$revision:$path"` dari
 checkout upstream. Periksa kembali pin atau hash bila keduanya berubah.
 
-**DoD Tahap 1 — 4/4.** Identitas dan pemasangan tercatat. Peta komponen,
-dependensi, referensi dan notice lengkap untuk direktori pilot. Status
-salinan serta keputusan awal tercatat. Bukti, provenance dan penahanan
-pemakaian ulang tersimpan di inventaris ini.
+**DoD Tahap 1 — 4/4 (terverifikasi lintas model).** Identitas dan pemasangan
+tercatat. Peta komponen, dependensi, referensi dan notice lengkap untuk
+direktori pilot. Status salinan identik, ketiadaan varian/plugin/cache aktif
+lain, serta keputusan awal tercatat. Bukti, metadata pilot, provenance dan
+penahanan pemakaian ulang tersimpan di inventaris ini.
