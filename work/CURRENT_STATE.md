@@ -1,33 +1,20 @@
 # Titik lanjut
 
-**Tahap berikutnya — inventaris.** Mulai saat pemilik meminta melanjutkan
-kurasi. Rujukan awal ada di [issue #1](https://github.com/Asyraf2003/ai-thinking/issues/1).
+**Status — MENUNGGU ARAHAN** · Persiapan alur kerja selesai.
 
-## Yang sudah diketahui
-
-- [Peta awal](../inventory/sources.toml) mencatat dua entri di repo.
-  `objective-evaluation` memiliki instruksi. `workflow` berisi `hello world`
-  pada revisi `8399e2e`. Abaikan sebagai skill operasional sampai ada isinya.
-- Tiga sumber untuk [alur UI](../desc/ui.md) telah dipetakan ke revisi dan
-  lokasi file. Cocokkan direktori dari inventaris dengan revisi sumber
-  untuk mengulang pemeriksaan. Materi ketiganya masih berada di luar repo.
-- [Aturan UI](../UI.md) mengacu pada instalasi bersama. Aktivasi gabungan
-  dan pemulihan runtime di PC lain masih perlu diuji.
-
-## Unit pertama
-
-Mulai dari sembilan direktori skill UI yang tercantum dalam `upstream`.
-Pada mesin yang memiliki instalasi, bandingkan isi dan referensi dengan
-revisi di inventaris. Jika hanya ada clone repo ini, gunakan sumber publik
-pada revisi yang dicatat dan tandai keadaan instalasi sebagai belum diketahui.
-
-**Selesai bila** setiap direktori memiliki daftar instruksi inti, dependensi
-yang benar-benar dipanggil, atribusi terkait, dan keputusan awal untuk
-mempertahankan, menggabungkan, menulis ulang atau mengecualikan komponennya.
-Catat bukti dan sisa pekerjaan setelah tiap direktori. Untuk unit ini,
-batasi perubahan pada pemetaan. Tunda penyalinan kode, penggantian skill live
-dan publikasi sampai ada izin yang sesuai.
-
-Setelah contoh UI tervalidasi, perluas inventaris sesuai
-[blueprint](../control/BLUEPRINT.md). Jangan gunakan jumlah berkas di cache
-sebagai jumlah skill yang aktif.
+- **Acuan** — [workflow](../control/WORKFLOW.md), [kriteria selesai](../control/DOD.md)
+  dan [panduan pemulihan](README.md). Perubahan panduan dari `9eed36f`
+  sampai `33d94e9` ada di Git.
+- **Batas** — pemilik meminta laporan sebelum membahas eksekusi.
+  Pemetaan rinci, ekstraksi, perubahan instalasi dan publikasi menunggu arahan.
+- **Syarat selesai untuk persiapan** — panduan terhubung dari AGENTS.md dan
+  pengganti bisa menemukan pekerjaan parsial, versi sebelumnya serta tindakan
+  berikutnya dari checkout.
+- **Bukti** — simulasi Git lokal mendeteksi perubahan staged, unstaged dan
+  file baru meskipun catatan tertinggal. Setelah isi catatan diganti, versi
+  sebelumnya dapat dibaca di riwayat commit. Clone terpisah memuat tindakan
+  berikutnya tanpa penunjuk sesi privat. Perpindahan model nyata belum diuji.
+- **Berikutnya** — bahas dengan pemilik apakah akan memulai dari satu
+  direktori UI untuk menguji pemetaan dan perpindahan AI. [Inventaris](../inventory/sources.toml)
+  mencatat sembilan direktori kandidat dari tiga sumber. Entri lokal
+  `workflow` masih berupa placeholder. Panduan kerja berlaku dari `control/`.
