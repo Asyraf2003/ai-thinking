@@ -9,10 +9,13 @@ berganti perangkat.
 - **Melanjutkan pekerjaan** — baca [AGENTS.md](AGENTS.md) dan
   [titik lanjut](work/CURRENT_STATE.md). Ikuti [panduan pindah sesi](work/README.md)
   bila model atau PC berganti.
+- **Mengerjakan satu unit** — ikuti [alur kerja](control/WORKFLOW.md)
+  dan periksa [kriteria selesai](control/DOD.md) sesuai tahap.
 - **Memahami arah proyek** — baca [prinsip kerja](PERSONALITY.md),
   [blueprint](control/BLUEPRINT.md) dan [pemilihan model](control/MODELS.md).
-- **Meninjau koleksi** — periksa [inventaris](inventory/sources.toml),
-  [deskripsi UI](desc/ui.md) dan [aturan atribusi](licenses/README.md).
+- **Meninjau koleksi** — periksa [aturan inventaris](inventory/README.md),
+  [inventaris](inventory/sources.toml), [deskripsi UI](desc/ui.md), dan
+  [aturan atribusi](licenses/README.md).
 
 ## Memakai koleksi
 

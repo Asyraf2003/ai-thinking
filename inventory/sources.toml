@@ -15,8 +15,20 @@ repo = "https://github.com/heydamir/unslop"
 revision = "896748a3220f50b16070b065941d9abba9e9b4f3"
 paths = ["skills/unslop"]
 license = "CC-BY-4.0"
-notices = ["LICENSE", "skills/unslop/SKILL.md"]
-status = "kandidat"
+notices = [
+  "LICENSE",
+  "CITATION.cff",
+  "README.md",
+  "skills/unslop/SKILL.md",
+  "skills/unslop/references/cjk.md",
+  "skills/unslop/references/effects.md",
+  "skills/unslop/references/refs.md",
+  "skills/unslop/references/rtl.md",
+  "skills/unslop/references/signs.md",
+  "skills/unslop/references/tokens.md",
+  "skills/unslop/references/visuals.md",
+]
+status = "diekstrak"
 
 [upstream.anti-slop]
 repo = "https://github.com/miqdadbadjuber/anti-slop"

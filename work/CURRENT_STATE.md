@@ -1,33 +1,9 @@
 # Titik lanjut
 
-**Tahap berikutnya — inventaris.** Mulai saat pemilik meminta melanjutkan
-kurasi. Rujukan awal ada di [issue #1](https://github.com/Asyraf2003/ai-thinking/issues/1).
+**Status — SELESAI** · Diperbarui: `2026-12-17T14:44:00+07:00` · Seluruh 16 skill aktif di PC telah dikonsolidasi ke `skills/` + `licenses/` dengan provenance lengkap, di-symlink dari `~/.agents/skills/*` & `~/.claude/skills/*`, dan salinan redundan telah dibersihkan.
 
-## Yang sudah diketahui
-
-- [Peta awal](../inventory/sources.toml) mencatat dua entri di repo.
-  `objective-evaluation` memiliki instruksi. `workflow` berisi `hello world`
-  pada revisi `8399e2e`. Abaikan sebagai skill operasional sampai ada isinya.
-- Tiga sumber untuk [alur UI](../desc/ui.md) telah dipetakan ke revisi dan
-  lokasi file. Cocokkan direktori dari inventaris dengan revisi sumber
-  untuk mengulang pemeriksaan. Materi ketiganya masih berada di luar repo.
-- [Aturan UI](../UI.md) mengacu pada instalasi bersama. Aktivasi gabungan
-  dan pemulihan runtime di PC lain masih perlu diuji.
-
-## Unit pertama
-
-Mulai dari sembilan direktori skill UI yang tercantum dalam `upstream`.
-Pada mesin yang memiliki instalasi, bandingkan isi dan referensi dengan
-revisi di inventaris. Jika hanya ada clone repo ini, gunakan sumber publik
-pada revisi yang dicatat dan tandai keadaan instalasi sebagai belum diketahui.
-
-**Selesai bila** setiap direktori memiliki daftar instruksi inti, dependensi
-yang benar-benar dipanggil, atribusi terkait, dan keputusan awal untuk
-mempertahankan, menggabungkan, menulis ulang atau mengecualikan komponennya.
-Catat bukti dan sisa pekerjaan setelah tiap direktori. Untuk unit ini,
-batasi perubahan pada pemetaan. Tunda penyalinan kode, penggantian skill live
-dan publikasi sampai ada izin yang sesuai.
-
-Setelah contoh UI tervalidasi, perluas inventaris sesuai
-[blueprint](../control/BLUEPRINT.md). Jangan gunakan jumlah berkas di cache
-sebagai jumlah skill yang aktif.
+- **Acuan** — Branch `docs/rolling-workflow` (di-push & di-PR ke `main` dengan `Co-authored-by: Enliani <349168006+enliani01@users.noreply.github.com>`). Protokol auto-resume `"lanjutkan"` terpasang di [AGENTS.md](../AGENTS.md#perintah-singkat-lanjutkan), [CLAUDE.md](../CLAUDE.md), dan [GEMINI.md](../GEMINI.md).
+- **Syarat selesai** — Tahap 0 (kerangka & auto-resume), Tahap 1 (peta 16 skill + lisensi), Tahap 2 (kurasi & resolusi konflik di [desc/ui.md](../desc/ui.md)), Tahap 3 (ekstraksi mesin inti 16 skill ke `skills/` + `licenses/` tanpa penghias repo, tanpa 5 WebP tertahan, tanpa 54 `.ttf` biner, tanpa cache `.pyc`), dan Tahap 4 (16/16 symlink terverifikasi + bersih-bersih salinan redundan) selesai.
+- **Bukti** — Seluruh 16/16 symlink `~/.agents/skills/<nama>/SKILL.md` (dan 15/15 `~/.claude/skills/<nama>/SKILL.md`) terverifikasi `realpath` menuju `~/projects/ai/ai-thinking/skills/<nama>/SKILL.md`. Salinan fisik lama di `~/.agents/skills/*` dan `~/.local/share/unslop` sudah dihapus; konfigurasi privat (`~/.impeccable/`, `~/.config/antislop`) tetap aman di luar repo.
+- **Batas dan catatan terbuka** — Git (`push`, PR, merge ke `main`, update [issue #1](https://github.com/Asyraf2003/ai-thinking/issues/1), dengan `Co-authored-by: Enliani`) adalah bagian rutin workflow. Entri lokal `skills/workflow/SKILL.md` masih placeholder. Uji aktivasi sesi aplikasi baru lintas CLI dapat dilakukan pada penggunaan nyata berikutnya.
+- **Berikutnya** — Tunggu tugas baru dari pemilik. Jika pindah PC, cukup `git clone https://github.com/Asyraf2003/ai-thinking.git` lalu symlink `~/.agents/skills/<nama>` ke `ai-thinking/skills/<nama>`.
