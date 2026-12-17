@@ -1,53 +1,80 @@
 # Kriteria selesai (Definition of Done)
 
 Nilai tahap yang sedang dikerjakan pada [blueprint](BLUEPRINT.md).
-Tutup unit ketika semua syarat yang relevan terbukti. Jika ada syarat
-yang belum dapat diuji, catat bagian yang tertahan dan pemeriksaan berikutnya.
-Sebutkan alasan jika sebuah syarat memang tidak berlaku.
+Tutup unit ketika semua syarat yang relevan terbukti dengan kriteria yang sama
+apa pun model yang mengerjakannya. Jika ada syarat yang belum dapat diuji,
+catat bagian yang tertahan dan pemeriksaan berikutnya. Sebutkan alasan jika
+sebuah syarat memang tidak berlaku.
 
 ## 1. Peta sumber
 
-- Identitas sumber, revisi atau hash, lokasi asli, dan status pemasangan
-  diketahui atau ditandai belum diketahui dengan alasan.
+- Identitas sumber, revisi atau hash konten, lokasi asli, dan status pemasangan
+  diketahui; pada mesin clone-only tanpa instalasi lokal, periksa sumber publik
+  pada revisi tercatat dan tandai status instalasi belum diketahui beserta
+  alasannya.
 - Untuk setiap direktori, tunjukkan instruksi inti, referensi yang dibaca,
-  dependensi yang dipanggil, serta lokasi lisensi dan atribusi tambahan.
-- Bedakan salinan identik, varian dan runtime. Catat keputusan awal per
-  komponen beserta alasan untuk mempertahankan, menggabungkan, menulis ulang
-  atau mengecualikannya.
+  dependensi atau skrip yang dipanggil, serta lokasi lisensi dan atribusi
+  tambahan.
+- Bedakan salinan identik, varian, cache, dan runtime — jangan hitung berkas di
+  cache sebagai skill aktif. Catat keputusan awal per komponen beserta alasan
+  untuk mempertahankan, menggabungkan, menulis ulang, atau mengecualikannya.
+- Simpan peta teknis, revisi atau hash terverifikasi, provenance, serta
+  pembatasan lisensi yang belum terselesaikan di
+  [inventory/](../inventory/README.md) agar bertahan melampaui pergantian
+  checkpoint.
 
 ## 2. Kurasi
 
-- Satu contoh penggunaan memiliki input, hasil yang diharapkan dan batas
-  perubahan. Tunjukkan aturan yang bertentangan dan keputusan penyelesaiannya.
-- Setiap bagian yang dipilih dapat ditelusuri ke sumbernya. Periksa
+- Simpan deskripsi kemampuan, satu contoh penggunaan (input, hasil yang
+  diharapkan, dan batas perubahan), serta penyelesaian aturan yang bertentangan
+  di `desc/`.
+- Setiap bagian yang dipilih dapat ditelusuri ke sumber dan revisinya di
+  [inventory/](../inventory/README.md). Periksa
   [izin dan atribusi](../licenses/README.md) sebelum memasukkan materi.
-  Tandai secara spesifik bagian yang masih tertahan.
+  Pertahankan daftar spesifik bagian yang masih tertahan karena lisensi di
+  `inventory/` sampai tuntas.
+- Bila `revision` sumber di [sources.toml](../inventory/sources.toml) berubah,
+  bukti verifikasi dari revisi sebelumnya dianggap usang (*stale*) dan wajib
+  diperiksa ulang sebelum dipakai untuk keputusan kurasi atau ekstraksi.
 
 ## 3. Ekstraksi dan pengujian
 
-- Instruksi hasil kurasi dapat dibaca dari lokasi tujuan. Seluruh referensi
-  yang diperlukan bisa ditemukan. Kredit dan keterangan perubahan ikut terbawa.
-- Bandingkan perilaku sebelum dan sesudah pada input yang sama. Buktikan
-  perilaku penting tetap berfungsi atau catat perubahan yang disetujui.
-- Untuk mesin yang ditulis ulang, jalankan jalur pemakaian normal, kasus
-  batas dan kegagalan relevan. Catat dependensi runtime yang tersisa.
+- Instruksi hasil kurasi dapat dibaca dari lokasi tujuan (`skills/<nama>/`).
+  Seluruh referensi yang diperlukan bisa ditemukan. Materi redistribusi, kredit,
+  dan keterangan perubahan tersimpan sesuai [licenses/](../licenses/README.md).
+- Bandingkan perilaku sebelum dan sesudah pada input yang sama dengan **model
+  dan tingkat penalaran yang sebanding** (atau catat perbedaannya sebagai
+  keterbatasan). Buktikan perilaku penting tetap berfungsi atau catat perubahan
+  yang disetujui, lalu simpan bukti dan revisi input yang diuji di
+  [inventory/](../inventory/README.md).
+- Untuk mesin yang ditulis ulang, jalankan jalur pemakaian normal, kasus batas,
+  dan kegagalan relevan. Catat dependensi runtime yang tersisa.
 
 ## 4. Integrasi
 
-- Untuk setiap aplikasi dalam lingkup, pastikan sesi baru menemukan dan
-  menggunakan skill dari sumber yang benar pada permintaan biasa.
-- Periksa hasil yang dialami pengguna dan satu tugas di luar cakupan skill.
-  Jika targetnya portabilitas, ulangi dari clone bersih dan dokumentasikan
-  prasyarat eksternal yang diperlukan.
+- Untuk setiap aplikasi dalam lingkup, buktikan sesi baru menemukan dan memuat
+  skill dari **jalur dan versi yang benar** pada permintaan biasa. Verifikasi
+  bahwa skill kurasi tidak tertutupi (*shadowed*), digandakan, atau digantikan
+  oleh instalasi lama, konfigurasi global, maupun cache.
+- Periksa hasil yang dialami pengguna dan satu tugas di luar cakupan skill
+  untuk memastikan tidak terjadi aktivasi keliru. Jika targetnya portabilitas,
+  ulangi dari clone bersih dan dokumentasikan prasyarat eksternal yang
+  diperlukan.
 
 ## Bukti penutup
 
 Di [titik lanjut](../work/CURRENT_STATE.md), sebutkan hasil, lokasi bukti
-atau cara mengulangnya, keterbatasan dan tindakan berikutnya. Kaitkan
-klaim dengan tahap yang diuji. Contohnya, tautan valid membuktikan struktur
-file. Untuk membuktikan aktivasi, cek sesi aplikasi dan hasil tugasnya.
+tahan lama (mis. file di `inventory/`) atau perintah untuk mengulangnya,
+keterbatasan, dan tindakan berikutnya. Pisahkan secara eksplisit antara **hasil
+simulasi** dan **verifikasi runtime nyata**.
 
-Untuk perubahan panduan kerja, cek tautan dan konsistensi instruksi.
-Jika aturan pemulihan berubah, simulasikan interupsi di salinan terpisah.
-Pastikan hasil parsial terdeteksi, versi lama bisa ditelusuri melalui Git,
-dan clone baru menjelaskan langkah berikutnya tanpa log privat.
+Kaitkan klaim dengan tahap yang diuji: path yang terpetakan atau tautan valid
+membuktikan struktur file, bukan fungsi atau aktivasi skill. Untuk membuktikan
+aktivasi, periksa sesi aplikasi baru, jalur skill yang benar-benar dimuat, dan
+hasil tugasnya.
+
+Untuk perubahan kerangka kerja, periksa tautan, validitas TOML, dan konsistensi
+instruksi. Jika aturan pemulihan berubah, simulasikan interupsi di salinan
+terpisah (termasuk commit parsial, penulisan ulang state yang terpotong,
+kebocoran direktori privat, deteksi bukti usang, dan clone bersih tanpa log
+privat).
